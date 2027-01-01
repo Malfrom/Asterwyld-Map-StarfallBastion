@@ -2,7 +2,7 @@
   "api": 1,
   "id": "starfall-bastion",
   "title": "Бастион Зорепада",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "siege": true,
   "music": "music.mp3",
   "objective": "Удержите Сердце, прорвите кольцо осады и войдите в зал затмения."

@@ -22,6 +22,9 @@ function replay(kinds){
   const nearest=(a,targets)=>targets.slice().sort((x,y)=>d(a,x)-d(a,y))[0]
   const actions={}
   const required=new Set(['focus','go','learn','auto','buy'])
+  // Exercise the host's lane controls as well as full-width defense.
+  const narrow=[2,3,4,6].includes(players.length)
+  if(narrow)required.add('closeLane')
   // Both solo and eight-player runs must cover healing, books and the market.
   // Other teams may destroy the towers before anyone can afford the trip.
   if(players.length===1||players.length===8)for(const key of ['use','books','portal'])required.add(key)
@@ -44,6 +47,7 @@ function replay(kinds){
    if(!h.bag.some(a=>a?.id==='skrt')&&s.stage==='towers'&&h.maxHp>17000){
     if(h.gold>=75000){
      if(h.y<-12300){
+      if(h.bag.every(Boolean))send('drop',{slot:5})
       if(send('buy',{shop:'n01M',item:'skrt'}))send('portal',{id:0})
       else assert.fail('Market purchase failed: '+h.notice)
       return
@@ -55,6 +59,7 @@ function replay(kinds){
    const dose=h.bag.findIndex(s=>s?.id==='pghe')
    if(h.hp<h.maxHp*.55&&dose>=0)send('use',{slot:dose})
    if(dose<0&&h.gold>=200)buy('pghe')
+   if(h.kind==='Udre'&&h.points>0)send('learn',{slot:h.skills.findIndex(a=>a.id==='A0A5')})
    for(const [slot,a] of h.skills.entries())if(h.points&&!a.fixed&&a.required<=h.level&&a.rank<a.max)send('learn',{slot})
    const enemies=s.enemies.filter(e=>e.hp>0&&!e.aura&&e.room===(h.room||0)&&(!e.regional||d(h,e)<850))
    const close=nearest(h,enemies)
@@ -98,8 +103,17 @@ function replay(kinds){
     target=nearest(h,enemies.filter(e=>e.north))
    }
    if(s.stage==='defense'){
-    // Keep two defenders at the core while six heroes push out.
-    if(kinds.length===8&&h.index>=6){
+    if(narrow&&h.index===0&&s.lanes>1&&s.time<30)send('closeLane')
+    // Hold each active approach until the first attribute upgrades.
+    if(s.time<580&&players.length<8&&(!narrow||h.index===0)){
+     const [x,y]=map.director.lanes[h.index].xy
+     const side=Math.abs(x)>2000
+     const choke={x:side?Math.sign(x)*2400:x,y:side?y:-8704+Math.sign(y+8704)*2400}
+     if(d(choke,h)>150&&!h.path.length)send('go',choke)
+     return
+    }
+    // Keep reserves at the core while the other heroes push out.
+    if((narrow&&s.time<580)||(kinds.length===8&&h.index>=6)){
      if(d(s.core,h)>135&&!h.path.length)send('go',{x:s.core.x,y:s.core.y})
      return
     }
@@ -114,7 +128,7 @@ function replay(kinds){
   const stages=new Set()
   let peak=0
   // Match the browser's 20 Hz simulation. Issue commands twice per second.
-  for(let i=0;i<48000&&s.phase==='fight';i++){
+  for(let i=0;i<72000&&s.phase==='fight';i++){
     if(i%10===0)for(const h of s.heroes)think(h,i)
     c.step(.05)
     if(i%40===0||!stages.has(s.stage)){
