@@ -61,8 +61,9 @@ for(const [idx,q] of map.duels.entries()){
 }
 for(const event of ['startSurvive','startTrial']){
  const {s,advance,frame}=setup(8,event)
- for(const h of s.heroes)h.invulnerable=300
  advance(event==='startTrial'?9.05:10);frame()
+ // The transition purges buffs, so isolate the patrol clock after arrival.
+ for(const h of s.heroes)h.invulnerable=300
  assert.equal(new Set(s.heroes.map(h=>h.room)).size,event==='startTrial'?8:1)
  if(event==='startTrial'){
   for(const h of s.heroes){
