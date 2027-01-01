@@ -2,7 +2,7 @@
   "api": 1,
   "id": "starfall-bastion",
   "title": "Бастион Зорепада",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "objective": "Выберите героя и защитите ядро от шести волн врагов",
   "guide": "Удержите золотое ядро шесть волн. Перехватывайте врагов на дорогах. В последней волне победите Владыку разлома и выходите из огненных кругов.",
   "core": {
@@ -185,20 +185,23 @@
       "hp": 76,
       "move": 68,
       "damage": 11,
-      "interval": 1.15
+      "interval": 1.15,
+      "xp": 1
     },
     "hound": {
       "hp": 50,
       "move": 108,
       "damage": 8,
-      "interval": 0.85
+      "interval": 0.85,
+      "xp": 1
     },
     "giant": {
       "hp": 172,
       "move": 54,
       "damage": 23,
       "interval": 1.45,
-      "gold": 3
+      "gold": 3,
+      "xp": 1
     },
     "boss": {
       "hp": 1100,
@@ -211,7 +214,8 @@
         "delay": 2.5,
         "interval": 3.5,
         "damage": 115
-      }
+      },
+      "xp": 1
     }
   },
   "waves": [
@@ -393,6 +397,18 @@
     "levelHealth": 0.1,
     "extraCount": 0.35,
     "extraHealth": 0.63,
-    "extraBoss": 1.5
-  }
+    "extraBoss": 1.5,
+    "progression": {
+      "thresholds": [
+        13,
+        30,
+        51,
+        76,
+        105
+      ],
+      "experience": "team",
+      "gold": "team"
+    }
+  },
+  "music": "music.mp3"
 }
