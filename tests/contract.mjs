@@ -2,8 +2,8 @@ import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
 import {pathToFileURL} from 'node:url'
 
-const {createEngine}=await import(pathToFileURL((process.argv[2] || '../Asterwyld-Engine/Realtime')+'/web/engine.mjs'))
-const map=JSON.parse(readFileSync(new URL('../map/scenario.json',import.meta.url)))
+const {createEngine}=await import(pathToFileURL((process.argv[2] || '../Asterwyld-Battle/Realtime')+'/web/engine.mjs'))
+const map=JSON.parse(readFileSync(new URL('./legacy.json',import.meta.url)))
 const base=createEngine(map)
 const players=[{id:'one',kind:'knight',name:'А'}]
 const other=structuredClone(map)

@@ -1,0 +1,414 @@
+{
+  "api": 1,
+  "id": "starfall-bastion",
+  "title": "Бастион Зорепада",
+  "version": "0.2.0",
+  "objective": "Выберите героя и защитите ядро от шести волн врагов",
+  "guide": "Удержите золотое ядро шесть волн. Перехватывайте врагов на дорогах. В последней волне победите Владыку разлома и выходите из огненных кругов.",
+  "core": {
+    "x": 640,
+    "y": 360,
+    "hp": 1000
+  },
+  "home": [
+    [
+      640,
+      422
+    ],
+    [
+      640,
+      298
+    ],
+    [
+      578,
+      360
+    ],
+    [
+      702,
+      360
+    ]
+  ],
+  "lanes": [
+    [
+      [
+        118,
+        151
+      ],
+      [
+        386,
+        245
+      ],
+      [
+        526,
+        301
+      ],
+      [
+        640,
+        360
+      ]
+    ],
+    [
+      [
+        1157,
+        151
+      ],
+      [
+        894,
+        245
+      ],
+      [
+        754,
+        301
+      ],
+      [
+        640,
+        360
+      ]
+    ],
+    [
+      [
+        1157,
+        560
+      ],
+      [
+        894,
+        451
+      ],
+      [
+        754,
+        391
+      ],
+      [
+        640,
+        360
+      ]
+    ],
+    [
+      [
+        118,
+        560
+      ],
+      [
+        386,
+        451
+      ],
+      [
+        526,
+        391
+      ],
+      [
+        640,
+        360
+      ]
+    ]
+  ],
+  "heroes": {
+    "knight": {
+      "name": "Страж",
+      "skill": "Звёздный круг",
+      "cd": 6,
+      "description": "Бьёт до трёх врагов. Круг наносит тройной урон вокруг и лечит 30% здоровья.",
+      "hp": 420,
+      "damage": 46,
+      "range": 108,
+      "interval": 0.68,
+      "move": 222,
+      "color": "#ffd584",
+      "attackType": "cleave",
+      "targets": 3,
+      "spell": "nova",
+      "reach": 215,
+      "multiplier": 3,
+      "heal": 0.3
+    },
+    "ranger": {
+      "name": "Лучница",
+      "skill": "Залп",
+      "cd": 5,
+      "description": "Быстро стреляет на ходу. Залп поражает до шести целей, первую — с тройным уроном.",
+      "hp": 260,
+      "damage": 30,
+      "range": 228,
+      "interval": 0.42,
+      "move": 258,
+      "color": "#a9fca8",
+      "attackType": "shot",
+      "spell": "volley",
+      "reach": 370,
+      "multiplier": 3,
+      "secondary": 1.7,
+      "targets": 6
+    },
+    "mage": {
+      "name": "Чародейка",
+      "skill": "Морозная печать",
+      "cd": 7,
+      "description": "Снаряды бьют по площади. Печать наносит тройной урон и замедляет врагов на 4 с.",
+      "hp": 230,
+      "damage": 48,
+      "range": 195,
+      "interval": 0.78,
+      "move": 226,
+      "color": "#a8ddff",
+      "attackType": "splash",
+      "splash": 76,
+      "secondary": 0.65,
+      "spell": "freeze",
+      "reach": 370,
+      "multiplier": 3,
+      "radius": 155,
+      "slow": 4
+    }
+  },
+  "shop": {
+    "power": {
+      "name": "Сила",
+      "cost": 25,
+      "description": "+20% к базовому урону",
+      "bonus": 0.2
+    },
+    "speed": {
+      "name": "Скорость",
+      "cost": 25,
+      "description": "+20% к частоте атак",
+      "bonus": 0.2
+    },
+    "repair": {
+      "name": "Ремонт",
+      "cost": 15,
+      "description": "Ядру +150 здоровья",
+      "amount": 150
+    }
+  },
+  "monsters": {
+    "wraith": {
+      "hp": 76,
+      "move": 68,
+      "damage": 11,
+      "interval": 1.15,
+      "xp": 1
+    },
+    "hound": {
+      "hp": 50,
+      "move": 108,
+      "damage": 8,
+      "interval": 0.85,
+      "xp": 1
+    },
+    "giant": {
+      "hp": 172,
+      "move": 54,
+      "damage": 23,
+      "interval": 1.45,
+      "gold": 3,
+      "xp": 1
+    },
+    "boss": {
+      "hp": 1100,
+      "move": 47,
+      "damage": 44,
+      "interval": 1.25,
+      "name": "Владыка разлома",
+      "pulse": {
+        "radius": 190,
+        "delay": 2.5,
+        "interval": 3.5,
+        "damage": 115
+      },
+      "xp": 1
+    }
+  },
+  "waves": [
+    {
+      "count": 13,
+      "interval": 1.125,
+      "cadence": [
+        1
+      ],
+      "pattern": [
+        "wraith"
+      ],
+      "paths": [
+        1,
+        0,
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "health": 1,
+      "damage": 1
+    },
+    {
+      "count": 17,
+      "interval": 1.03,
+      "cadence": [
+        1
+      ],
+      "pattern": [
+        "wraith",
+        "hound",
+        "wraith"
+      ],
+      "paths": [
+        2,
+        1,
+        0,
+        3,
+        0,
+        3,
+        2,
+        1
+      ],
+      "health": 1.235,
+      "damage": 1.12
+    },
+    {
+      "count": 21,
+      "interval": 0.935,
+      "cadence": [
+        0.4,
+        0.4,
+        0.4,
+        2.8
+      ],
+      "pattern": [
+        "wraith",
+        "hound",
+        "giant",
+        "wraith",
+        "hound",
+        "wraith"
+      ],
+      "paths": [
+        3,
+        2,
+        1,
+        0,
+        1,
+        0,
+        3,
+        2
+      ],
+      "health": 1.47,
+      "damage": 1.24
+    },
+    {
+      "count": 25,
+      "interval": 0.84,
+      "cadence": [
+        0.4,
+        0.4,
+        0.4,
+        2.8
+      ],
+      "pattern": [
+        "wraith",
+        "hound",
+        "giant",
+        "wraith",
+        "hound",
+        "wraith"
+      ],
+      "paths": [
+        0,
+        3,
+        2,
+        1,
+        2,
+        1,
+        0,
+        3
+      ],
+      "health": 1.705,
+      "damage": 1.36
+    },
+    {
+      "count": 29,
+      "interval": 0.745,
+      "cadence": [
+        0.4,
+        0.4,
+        0.4,
+        2.8
+      ],
+      "pattern": [
+        "wraith",
+        "hound",
+        "giant",
+        "wraith",
+        "hound",
+        "wraith"
+      ],
+      "paths": [
+        1,
+        0,
+        3,
+        2,
+        3,
+        2,
+        1,
+        0
+      ],
+      "health": 1.94,
+      "damage": 1.48
+    },
+    {
+      "count": 33,
+      "interval": 0.65,
+      "cadence": [
+        0.4,
+        0.4,
+        0.4,
+        2.8
+      ],
+      "pattern": [
+        "wraith",
+        "hound",
+        "giant",
+        "wraith",
+        "hound",
+        "wraith"
+      ],
+      "paths": [
+        2,
+        1,
+        0,
+        3,
+        0,
+        3,
+        2,
+        1
+      ],
+      "health": 2.175,
+      "damage": 1.6,
+      "bossAtRemaining": 5
+    }
+  ],
+  "rules": {
+    "gold": 25,
+    "prepare": 10,
+    "rest": 12,
+    "respawn": 6,
+    "bonus": 12,
+    "levelDamage": 0.11,
+    "levelHealth": 0.1,
+    "extraCount": 0.35,
+    "extraHealth": 0.63,
+    "extraBoss": 1.5,
+    "progression": {
+      "thresholds": [
+        13,
+        30,
+        51,
+        76,
+        105
+      ],
+      "experience": "team",
+      "gold": "team"
+    }
+  },
+  "music": "music.mp3"
+}

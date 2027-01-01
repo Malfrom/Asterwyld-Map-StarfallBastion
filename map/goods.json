@@ -1,0 +1,1996 @@
+{
+  "api": 1,
+  "slots": 6,
+  "resources": [
+    "gold",
+    "lumber",
+    "str",
+    "agi",
+    "int",
+    "levelBooks"
+  ],
+  "items": {
+    "tkno": {
+      "name": "Лист опыта",
+      "cost": {
+        "gold": 25000
+      },
+      "pickup": {
+        "levelBooks": 1
+      },
+      "description": "Сразу при получении — уровень +1."
+    },
+    "pghe": {
+      "name": "Настой рябины",
+      "cost": {
+        "gold": 200
+      },
+      "charges": 20,
+      "use": {},
+      "action": {
+        "type": "heal",
+        "hp": 5000
+      },
+      "description": "Восстанавливает 5 000 здоровья.",
+      "cooldown": 0
+    },
+    "pgma": {
+      "name": "Капля полнолуния",
+      "cost": {
+        "gold": 200
+      },
+      "charges": 20,
+      "use": {},
+      "action": {
+        "type": "heal",
+        "mana": 3000
+      },
+      "description": "Восстанавливает 3 000 маны.",
+      "cooldown": 0
+    },
+    "ankh": {
+      "name": "Камень возвращения",
+      "cost": {
+        "gold": 5000
+      },
+      "charges": 5,
+      "use": {},
+      "action": {
+        "type": "rebirth",
+        "seconds": 8
+      },
+      "description": "После гибели возвращает в бой на месте через 8 с. Заряд расходуется автоматически.",
+      "cooldown": 0
+    },
+    "stwp": {
+      "name": "Дорога к очагу",
+      "cost": {
+        "gold": 0
+      },
+      "charges": 15,
+      "use": {},
+      "action": {
+        "type": "home"
+      },
+      "description": "Возвращает владельца к крепости. Перезарядка 50 с.",
+      "cooldown": 50
+    },
+    "odef": {
+      "name": "Глаз разлома",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 60,
+      "bonus": {
+        "damage": 50,
+        "shred": 5
+      },
+      "adapted": true,
+      "description": "урон +50, пробитие брони +5."
+    },
+    "evtl": {
+      "name": "Дымчатый камень",
+      "cost": {
+        "gold": 75000
+      },
+      "availableAt": 1,
+      "bonus": {
+        "evade": 0.1
+      },
+      "adapted": true,
+      "description": "уклонение +10%."
+    },
+    "ofro": {
+      "name": "Северная жемчужина",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 60,
+      "bonus": {
+        "damage": 100,
+        "chill": 2
+      },
+      "adapted": true,
+      "description": "урон +100, замедление при ударе, с +2."
+    },
+    "oli2": {
+      "name": "Грозовой сплав",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 60,
+      "bonus": {
+        "damage": 100,
+        "shock": 100
+      },
+      "adapted": true,
+      "description": "урон +100, разряд по соседней цели +100."
+    },
+    "clfm": {
+      "name": "Угольная мантия",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 20,
+      "bonus": {
+        "burn": 500
+      },
+      "description": "урон вокруг в секунду +500."
+    },
+    "flag": {
+      "name": "Казна дозора",
+      "cost": {
+        "gold": 0
+      },
+      "pickup": {
+        "gold": 100000
+      },
+      "adapted": true,
+      "description": "Сразу при получении — золото +100000."
+    },
+    "bspd": {
+      "name": "Дорожные сапоги",
+      "cost": {
+        "gold": 75000
+      },
+      "availableAt": 1,
+      "bonus": {
+        "move": 99999
+      },
+      "description": "скорость бега +макс.."
+    },
+    "tpow": {
+      "name": "Малая книга трёх начал",
+      "pickup": {
+        "str": 25,
+        "agi": 25,
+        "int": 25
+      },
+      "cost": {
+        "gold": 5000
+      },
+      "description": "Сразу при получении — +25 ко всем характеристикам."
+    },
+    "wild": {
+      "name": "Рожок лесничего",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "summon",
+        "duration": 60,
+        "ratio": 0.6
+      },
+      "description": "Призывает зверя на 60 с. Его урон равен 60% урона владельца.",
+      "cooldown": 0,
+      "charges": 4,
+      "use": {},
+      "adapted": true
+    },
+    "nspi": {
+      "name": "Выкуп разведчика",
+      "cost": {
+        "gold": 0
+      },
+      "pickup": {
+        "gold": 100000
+      },
+      "adapted": true,
+      "description": "Сразу при получении — золото +100000."
+    },
+    "bzbe": {
+      "name": "Звездорез",
+      "bonus": {
+        "damage": 10000,
+        "hp": 35000,
+        "mana": 35000,
+        "critChance": 0.3,
+        "crit": 3,
+        "splash": 0.5
+      },
+      "cost": {
+        "gold": 100000,
+        "lumber": 500
+      },
+      "description": "урон +10000, здоровье +35000, мана +35000, шанс 30% нанести урон ×3, урон по соседним целям +50%."
+    },
+    "srrc": {
+      "name": "Песнь утра",
+      "cost": {
+        "gold": 10000
+      },
+      "action": {
+        "type": "revive",
+        "radius": 900
+      },
+      "description": "Возвращает в бой павших союзников в радиусе 900.",
+      "cooldown": 0,
+      "charges": 1,
+      "use": {},
+      "adapted": true
+    },
+    "sres": {
+      "name": "Звон родников",
+      "cost": {
+        "gold": 10000
+      },
+      "charges": 1,
+      "use": {},
+      "action": {
+        "type": "restore",
+        "radius": 700
+      },
+      "description": "Восполняет здоровье и ману союзников в радиусе 700. Перезарядка 1 с.",
+      "cooldown": 1,
+      "adapted": true
+    },
+    "shas": {
+      "name": "Марш авангарда",
+      "cost": {
+        "gold": 5000
+      },
+      "charges": 1,
+      "use": {},
+      "action": {
+        "type": "buff",
+        "group": "haste",
+        "duration": 15,
+        "radius": 99999,
+        "stats": {
+          "move": 99999
+        }
+      },
+      "description": "Союзники движутся с предельной скоростью 15 с. Перезарядка 1 с.",
+      "cooldown": 1
+    },
+    "pnvu": {
+      "name": "Пузырёк вечного льда",
+      "cost": {
+        "gold": 10000
+      },
+      "charges": 1,
+      "use": {},
+      "action": {
+        "type": "invulnerable",
+        "seconds": 15
+      },
+      "description": "На 15 с защищает от всего урона. Перезарядка 20 с.",
+      "cooldown": 20,
+      "adapted": true
+    },
+    "pinv": {
+      "name": "Серая вуаль",
+      "cost": {
+        "gold": 5000
+      },
+      "charges": 1,
+      "use": {},
+      "action": {
+        "type": "invisible",
+        "seconds": 15
+      },
+      "description": "Скрывает владельца от врагов на 15 с.",
+      "cooldown": 0,
+      "adapted": true
+    },
+    "whwd": {
+      "name": "Живой посох",
+      "cost": {
+        "gold": 20000
+      },
+      "charges": 1,
+      "use": {},
+      "action": {
+        "type": "ward",
+        "radius": 500,
+        "seconds": 30,
+        "rate": 0.02
+      },
+      "description": "Ставит на 30 с тотем, который каждую секунду восполняет союзникам 2% здоровья в радиусе 500.",
+      "cooldown": 0,
+      "adapted": true
+    },
+    "hslv": {
+      "name": "Мазь краснолиста",
+      "cost": {
+        "gold": 10000
+      },
+      "charges": 10,
+      "use": {},
+      "action": {
+        "type": "buff",
+        "group": "salve",
+        "duration": 20,
+        "stats": {
+          "regen": 4999.95
+        }
+      },
+      "description": "Восстанавливает 99 999 здоровья за 20 с.",
+      "cooldown": 0
+    },
+    "rdis": {
+      "name": "Печать ярости",
+      "cost": {
+        "gold": 0
+      },
+      "pickup": {},
+      "effect": {
+        "type": "buff",
+        "group": "furySeal",
+        "duration": 50,
+        "stats": {
+          "speed": 1,
+          "damageRate": 1,
+          "move": 99999
+        }
+      },
+      "description": "Удваивает урон и скорость атак, даёт предельную скорость бега на 50 с.",
+      "adapted": true
+    },
+    "gold": {
+      "name": "Монеты каравана",
+      "cost": {
+        "gold": 0
+      },
+      "pickup": {
+        "gold": 100000
+      },
+      "description": "Сразу при получении — золото +100000."
+    },
+    "manh": {
+      "name": "Чертёж «Звездорез»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "bzbe",
+      "pickup": {},
+      "description": "Сфера двойной жизни + Клинок второго удара + Ключ сплава → Звездорез."
+    },
+    "lmbr": {
+      "name": "Связка поленьев",
+      "cost": {
+        "gold": 0
+      },
+      "pickup": {
+        "lumber": 100
+      },
+      "description": "Сразу при получении — дерево +100."
+    },
+    "glsk": {
+      "name": "Сфера двойной жизни",
+      "bonus": {
+        "hp": 30000,
+        "mana": 30000
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "description": "здоровье +30000, мана +30000."
+    },
+    "phlt": {
+      "name": "Клинок второго удара",
+      "bonus": {
+        "damage": 7500,
+        "critChance": 0.25,
+        "crit": 2.5,
+        "splash": 0.4
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "description": "урон +7500, шанс 25% нанести урон ×2.5, урон по соседним целям +40%."
+    },
+    "kysn": {
+      "name": "Ключ сплава",
+      "cost": {
+        "gold": 50000,
+        "lumber": 200
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "description": "Соединяет два подходящих компонента. При сборке ключ расходуется."
+    },
+    "dphe": {
+      "name": "Подвеска рудокопа",
+      "description": "Памятный знак глубинных шахт. Можно передать другому герою.",
+      "adapted": true
+    },
+    "sehr": {
+      "name": "Багряный самоцвет",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "hp": 25000
+      },
+      "description": "здоровье +25000."
+    },
+    "azhr": {
+      "name": "Кристалл прилива",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "mana": 25000
+      },
+      "description": "мана +25000."
+    },
+    "sorf": {
+      "name": "Грань удачи",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "critChance": 0.2,
+        "crit": 2
+      },
+      "adapted": true,
+      "description": "шанс 20% нанести урон ×2."
+    },
+    "skrt": {
+      "name": "Искра стали",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "damage": 5000,
+        "splash": 0.2
+      },
+      "description": "урон +5000, урон по соседним целям +20%."
+    },
+    "mort": {
+      "name": "Сердце перевала",
+      "bonus": {
+        "hp": 20000
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "aura": {
+        "radius": 50,
+        "stats": {
+          "armor": 500
+        }
+      },
+      "description": "здоровье +20000. Союзникам в радиусе 50 — броня +500."
+    },
+    "desc": {
+      "name": "Панцирь скачка",
+      "bonus": {
+        "armor": 250
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "action": {
+        "type": "blink",
+        "range": 800
+      },
+      "description": "Скачок на расстояние до 800. Без цели направлен к крепости. броня +250. Перезарядка 0.01 с.",
+      "cooldown": 0.01
+    },
+    "thle": {
+      "name": "Кираса странствий",
+      "bonus": {
+        "armor": 250,
+        "hp": 25000
+      },
+      "cost": {
+        "gold": 0
+      },
+      "action": {
+        "type": "blink",
+        "range": 800
+      },
+      "description": "Скачок на расстояние до 800. Без цели направлен к крепости. броня +250, здоровье +25000. Союзникам в радиусе 50 — броня +750. Перезарядка 0.05 с.",
+      "cooldown": 0.05,
+      "aura": {
+        "radius": 50,
+        "stats": {
+          "armor": 750
+        }
+      }
+    },
+    "shwd": {
+      "name": "Маяк дозорного",
+      "cost": {
+        "gold": 75000
+      },
+      "action": {
+        "type": "reveal",
+        "radius": 1000,
+        "seconds": 60
+      },
+      "description": "На 60 с открывает скрытых врагов в радиусе 1 000.",
+      "cooldown": 0,
+      "charges": 3,
+      "use": {},
+      "adapted": true
+    },
+    "rde1": {
+      "name": "Чешуя утёса",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "armor": 500
+      },
+      "description": "броня +500."
+    },
+    "rlif": {
+      "name": "Бутон долголетия",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "hp": 15000
+      },
+      "description": "здоровье +15000."
+    },
+    "rde2": {
+      "name": "Замок брони",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "armor": 250
+      },
+      "description": "броня +250."
+    },
+    "k3m3": {
+      "name": "Чаша зенита",
+      "bonus": {
+        "agi": 3000,
+        "str": 3000,
+        "int": 3000
+      },
+      "cost": {
+        "gold": 0
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "description": "+3000 ко всем характеристикам."
+    },
+    "k3m2": {
+      "name": "Чаша полудня",
+      "bonus": {
+        "agi": 2000,
+        "str": 2000,
+        "int": 2000
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "description": "+2000 ко всем характеристикам."
+    },
+    "k3m1": {
+      "name": "Чаша первого света",
+      "bonus": {
+        "agi": 1000,
+        "str": 1000,
+        "int": 1000
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "description": "+1000 ко всем характеристикам."
+    },
+    "ktrm": {
+      "name": "Стяг четырёх ветров",
+      "cost": {
+        "gold": 0
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "speed": 2,
+          "damageRate": 2,
+          "armor": 600,
+          "moveRate": 10,
+          "regen": 2
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — скорость атаки +200%, урон +200%, броня +600, скорость бега +1000%, здоровье/с +2."
+    },
+    "rde4": {
+      "name": "Знамя обороны",
+      "cost": {
+        "gold": 100000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "speed": 1.5,
+          "armor": 500,
+          "moveRate": 10
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — скорость атаки +150%, броня +500, скорость бега +1000%."
+    },
+    "gopr": {
+      "name": "Знамя порыва",
+      "cost": {
+        "gold": 100000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "damageRate": 1.5,
+          "moveRate": 1.5,
+          "regen": 1.5
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — урон +150%, скорость бега +150%, здоровье/с +1.5."
+    },
+    "ward": {
+      "name": "Перо призыва",
+      "cost": {
+        "gold": 75000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "damageRate": 1
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — урон +100%."
+    },
+    "lhst": {
+      "name": "Тесьма восстановления",
+      "cost": {
+        "gold": 75000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "moveRate": 1,
+          "regen": 1
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — скорость бега +100%, здоровье/с +1."
+    },
+    "wtlg": {
+      "name": "Несокрушимый бастион",
+      "bonus": {
+        "armor": 100,
+        "damage": 10000,
+        "speed": 5
+      },
+      "cost": {
+        "gold": 0
+      },
+      "action": {
+        "type": "reveal",
+        "radius": 1000,
+        "seconds": 10
+      },
+      "description": "На 10 с обнаруживает скрытых врагов в радиусе 1 000. броня +100, урон +10000, скорость атаки +500%.",
+      "cooldown": 0
+    },
+    "engs": {
+      "name": "Щит часового",
+      "bonus": {
+        "armor": 75
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 2
+      },
+      "action": {
+        "type": "reveal",
+        "radius": 1000,
+        "seconds": 10
+      },
+      "description": "На 10 с обнаруживает скрытых врагов в радиусе 1 000. броня +75.",
+      "cooldown": 0
+    },
+    "ches": {
+      "name": "Громовой набалдашник",
+      "bonus": {
+        "damage": 7500,
+        "speed": 4
+      },
+      "cost": {
+        "gold": 100000
+      },
+      "description": "урон +7500, скорость атаки +400%."
+    },
+    "ssil": {
+      "name": "Смотрящий глаз",
+      "cost": {
+        "gold": 75000
+      },
+      "action": {
+        "type": "reveal",
+        "radius": 1000,
+        "seconds": 10
+      },
+      "description": "На 10 с обнаруживает скрытых врагов в радиусе 1 000.",
+      "cooldown": 0
+    },
+    "rde0": {
+      "name": "Стальной лист",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "armor": 100
+      },
+      "description": "броня +100."
+    },
+    "gmfr": {
+      "name": "Тяжёлое навершие",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "damage": 10000
+      },
+      "description": "урон +10000."
+    },
+    "kygh": {
+      "name": "Горсть молний",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "speed": 5
+      },
+      "description": "скорость атаки +500%."
+    },
+    "modt": {
+      "name": "Лёгкая ткань",
+      "cost": {
+        "gold": 75000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "speed": 1,
+          "moveRate": 10
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — скорость атаки +100%, скорость бега +1000%."
+    },
+    "ckng": {
+      "name": "Застёжка стража",
+      "cost": {
+        "gold": 75000
+      },
+      "aura": {
+        "radius": 1000,
+        "stats": {
+          "armor": 400
+        }
+      },
+      "description": "Союзникам в радиусе 1000 — броня +400."
+    },
+    "shen": {
+      "name": "Панцирная цепь",
+      "bonus": {
+        "armor": 7
+      },
+      "adapted": true,
+      "description": "броня +7."
+    },
+    "jpnt": {
+      "name": "Сапоги проводника",
+      "cost": {
+        "gold": 100000
+      },
+      "action": {
+        "type": "home"
+      },
+      "description": "Возвращает владельца к крепости. скорость бега +макс.. Перезарядка 50 с.",
+      "cooldown": 50,
+      "bonus": {
+        "move": 99999
+      }
+    },
+    "wolg": {
+      "name": "Тропа меж скал",
+      "cost": {
+        "gold": 0
+      },
+      "action": {
+        "type": "blink",
+        "range": 800
+      },
+      "description": "Скачок на расстояние до 800. Без цели направлен к крепости. Перезарядка 0.01 с.",
+      "cooldown": 0.01,
+      "adapted": true
+    },
+    "gcel": {
+      "name": "Шестерня натиска",
+      "cost": {
+        "gold": 75000
+      },
+      "bonus": {
+        "speed": 1
+      },
+      "description": "скорость атаки +100%."
+    },
+    "brac": {
+      "name": "Манжета уклонения",
+      "cost": {
+        "gold": 100000
+      },
+      "bonus": {
+        "evade": 0.1,
+        "speed": 1
+      },
+      "description": "уклонение +10%, скорость атаки +100%."
+    },
+    "fgdg": {
+      "name": "Костяной свисток",
+      "cost": {
+        "gold": 0
+      },
+      "action": {
+        "type": "summon",
+        "duration": 45,
+        "ratio": 1
+      },
+      "description": "Призывает на 45 с стража с уроном владельца. Перезарядка 1 с.",
+      "cooldown": 1,
+      "charges": 1,
+      "use": {},
+      "adapted": true
+    },
+    "IC30": {
+      "name": "Маска кровоцвета",
+      "cost": {
+        "gold": 50000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "buff",
+        "group": "flower",
+        "duration": 20,
+        "stats": {
+          "regen": 500
+        }
+      },
+      "description": "Восстанавливает 500 здоровья в секунду в течение 20 с. похищение здоровья +50%. Перезарядка 30 с.",
+      "cooldown": 30,
+      "bonus": {
+        "lifesteal": 0.5
+      },
+      "adapted": true
+    },
+    "I006": {
+      "name": "Оковы глубин",
+      "cost": {
+        "gold": 25000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "slow",
+        "seconds": 10,
+        "range": 99999
+      },
+      "description": "Замедляет ближайшего врага на 10 с. броня +250. Перезарядка 50 с.",
+      "cooldown": 50,
+      "bonus": {
+        "armor": 250
+      },
+      "adapted": true
+    },
+    "I00B": {
+      "name": "Горящий шип",
+      "cost": {
+        "gold": 25000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "buff",
+        "group": "roar",
+        "duration": 10,
+        "radius": 700,
+        "stats": {
+          "damageRate": 0.25
+        }
+      },
+      "description": "На 10 с увеличивает урон ближних союзников на 25%. урон +10000, урон по соседним целям +50%. Перезарядка 10 с.",
+      "cooldown": 10,
+      "bonus": {
+        "damage": 10000,
+        "splash": 0.5
+      },
+      "adapted": true
+    },
+    "I004": {
+      "name": "Коготь барса",
+      "cost": {
+        "gold": 50000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "buff",
+        "group": "fury",
+        "duration": 10,
+        "stats": {
+          "speed": 0.5
+        }
+      },
+      "description": "Повышает скорость атаки на 50% на 10 с. урон +300, шанс 20% нанести урон ×2. Перезарядка 30 с.",
+      "cooldown": 30,
+      "bonus": {
+        "damage": 300,
+        "critChance": 0.2,
+        "crit": 2
+      },
+      "adapted": true
+    },
+    "I005": {
+      "name": "Брошь трёх начал",
+      "cost": {
+        "gold": 1000
+      },
+      "availableAt": 20,
+      "bonus": {
+        "str": 40,
+        "agi": 40,
+        "int": 40
+      },
+      "description": "+40 ко всем характеристикам."
+    },
+    "I000": {
+      "name": "Печать востока",
+      "pickup": {
+        "str": 1000,
+        "agi": 1000,
+        "int": 1000
+      },
+      "cost": {
+        "gold": 50000,
+        "lumber": 500
+      },
+      "description": "Сразу при получении — +1000 ко всем характеристикам."
+    },
+    "I003": {
+      "name": "Печать запада",
+      "pickup": {
+        "str": 1000,
+        "agi": 1000,
+        "int": 1000
+      },
+      "cost": {
+        "gold": 50000,
+        "lumber": 500
+      },
+      "description": "Сразу при получении — +1000 ко всем характеристикам."
+    },
+    "I008": {
+      "name": "Печать севера",
+      "pickup": {
+        "str": 1000,
+        "agi": 1000,
+        "int": 1000
+      },
+      "cost": {
+        "gold": 50000,
+        "lumber": 500
+      },
+      "description": "Сразу при получении — +1000 ко всем характеристикам."
+    },
+    "I009": {
+      "name": "Печать юга",
+      "pickup": {
+        "str": 1000,
+        "agi": 1000,
+        "int": 1000
+      },
+      "cost": {
+        "gold": 50000,
+        "lumber": 500
+      },
+      "description": "Сразу при получении — +1000 ко всем характеристикам."
+    },
+    "I00A": {
+      "name": "Печать крепости",
+      "pickup": {},
+      "effect": {
+        "type": "buff",
+        "group": "wall",
+        "radius": 99999,
+        "duration": 60,
+        "stats": {
+          "armor": 100
+        }
+      },
+      "description": "Все союзники получают 100 брони на 60 с.",
+      "adapted": true
+    },
+    "I00C": {
+      "name": "Большая книга трёх начал",
+      "cost": {
+        "gold": 50000
+      },
+      "pickup": {
+        "str": 100,
+        "agi": 100,
+        "int": 100
+      },
+      "description": "Сразу при получении — +100 ко всем характеристикам."
+    },
+    "I001": {
+      "name": "Печать ветра",
+      "pickup": {},
+      "effect": {
+        "type": "buff",
+        "group": "haste",
+        "duration": 15,
+        "stats": {
+          "move": 99999
+        }
+      },
+      "description": "Даёт предельную скорость бега на 15 с.",
+      "adapted": true
+    },
+    "I002": {
+      "name": "Эликсир полноты",
+      "cost": {
+        "gold": 10000
+      },
+      "charges": 4,
+      "use": {},
+      "action": {
+        "type": "restore",
+        "radius": 700
+      },
+      "description": "Полностью восстанавливает здоровье и ману владельца и ближних союзников в радиусе 700. Перезарядка 1 с.",
+      "cooldown": 1
+    },
+    "I007": {
+      "name": "Жребий торговца",
+      "cost": {
+        "gold": 100000
+      },
+      "stock": {
+        "max": 6,
+        "interval": 5
+      },
+      "availableAt": 10,
+      "pickup": {},
+      "effect": {
+        "type": "lottery"
+      },
+      "description": "Жребий от потери 100 000 до выигрыша 1 000 000 золотых."
+    },
+    "I00D": {
+      "name": "Письмо двойнику",
+      "cost": {
+        "gold": 5000
+      },
+      "availableAt": 20,
+      "action": {
+        "type": "summon",
+        "duration": 60,
+        "ratio": 1
+      },
+      "description": "Создаёт двойника с уроном владельца на 60 с. Перезарядка 90 с.",
+      "cooldown": 90,
+      "charges": 1,
+      "use": {},
+      "adapted": true
+    },
+    "I00E": {
+      "name": "Летопись десяти зим",
+      "cost": {
+        "gold": 25000
+      },
+      "pickup": {
+        "levelBooks": 10
+      },
+      "description": "Сразу при получении — уровень +10."
+    },
+    "I00F": {
+      "name": "Зов книжника",
+      "action": {
+        "type": "shop",
+        "shop": "n016",
+        "seconds": 300
+      },
+      "description": "Открывает рядом лавку книжника на 300 с.",
+      "cooldown": 0,
+      "charges": 1,
+      "use": {}
+    },
+    "I00G": {
+      "name": "Слиток за древесину",
+      "cost": {
+        "gold": 0,
+        "lumber": 100
+      },
+      "pickup": {
+        "gold": 100000
+      },
+      "description": "Сразу при получении — золото +100000."
+    },
+    "I00H": {
+      "name": "Вязанка за золото",
+      "cost": {
+        "gold": 100000
+      },
+      "pickup": {
+        "lumber": 100
+      },
+      "description": "Сразу при получении — дерево +100."
+    },
+    "I00I": {
+      "name": "Чертёж «Сфера двойной жизни»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "glsk",
+      "pickup": {},
+      "description": "Кристалл прилива + Багряный самоцвет + Ключ сплава → Сфера двойной жизни."
+    },
+    "I00J": {
+      "name": "Чертёж «Клинок второго удара»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "phlt",
+      "pickup": {},
+      "description": "Грань удачи + Искра стали + Ключ сплава → Клинок второго удара."
+    },
+    "I00K": {
+      "name": "Чертёж «Кираса странствий»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "thle",
+      "pickup": {},
+      "description": "Панцирь скачка + Сердце перевала + Ключ сплава → Кираса странствий."
+    },
+    "I00L": {
+      "name": "Чертёж «Сердце перевала»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "mort",
+      "pickup": {},
+      "description": "Чешуя утёса + Бутон долголетия + Ключ сплава → Сердце перевала."
+    },
+    "I00M": {
+      "name": "Чертёж «Панцирь скачка»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "desc",
+      "pickup": {},
+      "description": "Зеркальная пластина + Замок брони + Ключ сплава → Панцирь скачка."
+    },
+    "I00N": {
+      "name": "Зеркальная пластина",
+      "cost": {
+        "gold": 75000
+      },
+      "action": {
+        "type": "blink",
+        "range": 800
+      },
+      "description": "Скачок на расстояние до 800. Без цели направлен к крепости. броня +250. Перезарядка 0.01 с.",
+      "cooldown": 0.01,
+      "bonus": {
+        "armor": 250
+      }
+    },
+    "I00O": {
+      "name": "Чертёж «Чаша зенита»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "k3m3",
+      "pickup": {},
+      "description": "Чаша полудня + Осколок свода + Ключ сплава → Чаша зенита."
+    },
+    "I00P": {
+      "name": "Чертёж «Чаша первого света»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "k3m1",
+      "pickup": {},
+      "description": "Чаша свода + Осколок свода + Ключ сплава → Чаша первого света."
+    },
+    "I00Q": {
+      "name": "Осколок свода",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "agi": 250,
+        "str": 250,
+        "int": 250
+      },
+      "description": "+250 ко всем характеристикам."
+    },
+    "I00R": {
+      "name": "Чаша свода",
+      "cost": {
+        "gold": 75000
+      },
+      "stock": {
+        "max": 1,
+        "interval": 1
+      },
+      "bonus": {
+        "agi": 250,
+        "str": 250,
+        "int": 250
+      },
+      "description": "+250 ко всем характеристикам."
+    },
+    "I00S": {
+      "name": "Чертёж «Стяг четырёх ветров»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "ktrm",
+      "pickup": {},
+      "description": "Знамя порыва + Знамя обороны + Ключ сплава → Стяг четырёх ветров."
+    },
+    "I00T": {
+      "name": "Чертёж «Знамя порыва»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "gopr",
+      "pickup": {},
+      "description": "Тесьма восстановления + Перо призыва + Ключ сплава → Знамя порыва."
+    },
+    "I00U": {
+      "name": "Запись «Сердце перевала»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "mort",
+      "pickup": {},
+      "description": "Чешуя утёса + Бутон долголетия + Ключ сплава → Сердце перевала."
+    },
+    "I00V": {
+      "name": "Чертёж «Щит часового»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "engs",
+      "pickup": {},
+      "description": "Стальной лист + Смотрящий глаз + Ключ сплава → Щит часового."
+    },
+    "I00W": {
+      "name": "Чертёж «Несокрушимый бастион»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "wtlg",
+      "pickup": {},
+      "description": "Громовой набалдашник + Щит часового + Ключ сплава → Несокрушимый бастион."
+    },
+    "I00X": {
+      "name": "Чертёж «Громовой набалдашник»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "ches",
+      "pickup": {},
+      "description": "Горсть молний + Тяжёлое навершие + Ключ сплава → Громовой набалдашник."
+    },
+    "I00Y": {
+      "name": "Чертёж «Знамя обороны»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "rde4",
+      "pickup": {},
+      "description": "Застёжка стража + Лёгкая ткань + Ключ сплава → Знамя обороны."
+    },
+    "I00Z": {
+      "name": "Печать небосвода",
+      "cost": {
+        "gold": 50000,
+        "lumber": 500
+      },
+      "pickup": {
+        "str": 1000,
+        "agi": 1000,
+        "int": 1000
+      },
+      "description": "Сразу при получении — +1000 ко всем характеристикам."
+    },
+    "I010": {
+      "name": "Походная книга трёх начал",
+      "cost": {
+        "gold": 50000
+      },
+      "pickup": {
+        "str": 50,
+        "agi": 50,
+        "int": 50
+      },
+      "description": "Сразу при получении — +50 ко всем характеристикам."
+    },
+    "I011": {
+      "name": "Маяк перехода",
+      "cost": {
+        "gold": 75000
+      },
+      "action": {
+        "type": "home"
+      },
+      "description": "Возвращает владельца к крепости. Перезарядка 50 с.",
+      "cooldown": 50
+    },
+    "I012": {
+      "name": "Чертёж «Сапоги проводника»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "jpnt",
+      "pickup": {},
+      "description": "Дорожные сапоги + Маяк перехода + Ключ сплава → Сапоги проводника."
+    },
+    "I013": {
+      "name": "Чертёж «Манжета уклонения»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "brac",
+      "pickup": {},
+      "description": "Шестерня натиска + Дымчатый камень + Ключ сплава → Манжета уклонения."
+    },
+    "I014": {
+      "name": "Шаг за горизонт",
+      "cost": {
+        "gold": 0
+      },
+      "action": {
+        "type": "home"
+      },
+      "description": "Возвращает владельца к крепости. уклонение +10%, скорость бега +макс., скорость атаки +100%. Перезарядка 50 с.",
+      "cooldown": 50,
+      "bonus": {
+        "evade": 0.1,
+        "move": 99999,
+        "speed": 1
+      }
+    },
+    "I015": {
+      "name": "Чертёж «Шаг за горизонт»",
+      "cost": {
+        "gold": 0
+      },
+      "manual": "I014",
+      "pickup": {},
+      "description": "Манжета уклонения + Сапоги проводника + Ключ сплава → Шаг за горизонт."
+    },
+    "I016": {
+      "name": "Выкуп дозорного",
+      "pickup": {
+        "gold": 100000
+      },
+      "adapted": true,
+      "description": "Сразу при получении — золото +100000."
+    },
+    "I017": {
+      "name": "Свёрток путника",
+      "cost": {
+        "gold": 5000
+      },
+      "charges": 15,
+      "use": {},
+      "action": {
+        "type": "home"
+      },
+      "description": "Возвращает владельца к крепости. Перезарядка 50 с.",
+      "cooldown": 50
+    }
+  },
+  "shops": {
+    "ngme": [
+      "pghe",
+      "pgma",
+      "I002",
+      "ankh",
+      "tkno",
+      "I00C",
+      "stwp"
+    ],
+    "nhem": [
+      "pghe",
+      "pgma",
+      "I002"
+    ],
+    "n016": [
+      "I010"
+    ],
+    "n01F": [
+      "hslv",
+      "pghe",
+      "I002",
+      "whwd",
+      "pgma",
+      "pinv",
+      "pnvu",
+      "shas",
+      "sres"
+    ],
+    "n01G": [
+      "I009",
+      "I000",
+      "I003",
+      "I008",
+      "bzbe"
+    ],
+    "n01H": [
+      "I00O",
+      "I00S",
+      "I00W",
+      "I00K",
+      "manh",
+      "I015"
+    ],
+    "n01I": [
+      "hslv",
+      "pghe",
+      "I002",
+      "whwd",
+      "pgma",
+      "pinv",
+      "pnvu",
+      "shas",
+      "sres",
+      "ankh",
+      "I017"
+    ],
+    "n01J": [
+      "gold",
+      "lmbr"
+    ],
+    "n01K": [
+      "I00G",
+      "I00H",
+      "kysn"
+    ],
+    "n01L": [
+      "I00J",
+      "I00I",
+      "I00L",
+      "I00M",
+      "I00P",
+      "I00T",
+      "I00V",
+      "I00X",
+      "I00V",
+      "I00Y",
+      "I012",
+      "I013"
+    ],
+    "n01M": [
+      "azhr",
+      "sehr",
+      "sorf",
+      "skrt",
+      "rlif",
+      "rde1",
+      "rde2",
+      "I00N",
+      "I00R",
+      "evtl",
+      "gcel"
+    ],
+    "n01N": [
+      "lhst",
+      "ward",
+      "ssil",
+      "rde0",
+      "kygh",
+      "gmfr",
+      "modt",
+      "ckng",
+      "I00Q",
+      "bspd",
+      "I011"
+    ]
+  },
+  "shopNames": {
+    "ngme": "Лавка походных запасов",
+    "nhem": "Малая лечебница",
+    "n016": "Призывной книжник",
+    "n01F": "Запасной провиант",
+    "n01G": "Сокровищница печатей",
+    "n01H": "Свод высших рецептов",
+    "n01I": "Лавка караванщика",
+    "n01J": "Архивный обменник",
+    "n01K": "Меняла у ворот",
+    "n01L": "Свод простых рецептов",
+    "n01M": "Лавка первой гильдии",
+    "n01N": "Лавка второй гильдии"
+  },
+  "placements": [
+    {
+      "id": "ngme",
+      "x": 2688,
+      "y": -8704
+    },
+    {
+      "id": "ngme",
+      "x": 0,
+      "y": -6016
+    },
+    {
+      "id": "ngme",
+      "x": 0,
+      "y": -11392
+    },
+    {
+      "id": "ngme",
+      "x": -2688,
+      "y": -8704
+    },
+    {
+      "id": "ngme",
+      "x": -640,
+      "y": 4736
+    },
+    {
+      "id": "n01H",
+      "x": 4544,
+      "y": -12480
+    },
+    {
+      "id": "n01I",
+      "x": 4608,
+      "y": -13568
+    },
+    {
+      "id": "n01I",
+      "x": -640,
+      "y": 3520
+    },
+    {
+      "id": "n01K",
+      "x": 4288,
+      "y": -12480
+    },
+    {
+      "id": "n01L",
+      "x": 4672,
+      "y": -12736
+    },
+    {
+      "id": "n01M",
+      "x": 4672,
+      "y": -13056
+    },
+    {
+      "id": "n01N",
+      "x": 4672,
+      "y": -13312
+    }
+  ],
+  "ground": [
+    {
+      "id": "I00F",
+      "x": 3834.1,
+      "y": -11518.5
+    },
+    {
+      "id": "I00F",
+      "x": -3901.1,
+      "y": -12617.4
+    },
+    {
+      "id": "I00F",
+      "x": -2762.4,
+      "y": -12615.2
+    },
+    {
+      "id": "I00F",
+      "x": -2745.5,
+      "y": -11451.9
+    },
+    {
+      "id": "I00F",
+      "x": 2766.9,
+      "y": -11439.2
+    },
+    {
+      "id": "I00F",
+      "x": 2748.1,
+      "y": -12608.2
+    },
+    {
+      "id": "I00F",
+      "x": -3959.4,
+      "y": -11408
+    }
+  ],
+  "runes": {
+    "rhe2": {
+      "name": "Роса утренней звезды",
+      "description": "Восстанавливает здоровье союзников.",
+      "pickup": {},
+      "effect": {
+        "type": "heal",
+        "hp": 99999,
+        "radius": 99999
+      }
+    },
+    "rman": {
+      "name": "Пыль кометы",
+      "description": "Восстанавливает ману союзников.",
+      "pickup": {},
+      "effect": {
+        "type": "heal",
+        "mana": 99999,
+        "radius": 99999
+      }
+    },
+    "rspd": {
+      "name": "Порыв ветра",
+      "description": "Ускоряет союзников на 15 с.",
+      "pickup": {},
+      "effect": {
+        "type": "buff",
+        "group": "haste",
+        "duration": 15,
+        "stats": {
+          "move": 99999
+        },
+        "radius": 99999
+      }
+    },
+    "rspl": {
+      "name": "Вторая заря",
+      "description": "Восполняет здоровье и ману союзников.",
+      "pickup": {},
+      "effect": {
+        "type": "restore",
+        "radius": 99999
+      }
+    }
+  },
+  "recipes": [
+    {
+      "input": [
+        "glsk",
+        "phlt",
+        "kysn"
+      ],
+      "output": "bzbe"
+    },
+    {
+      "input": [
+        "sorf",
+        "skrt",
+        "kysn"
+      ],
+      "output": "phlt"
+    },
+    {
+      "input": [
+        "gopr",
+        "rde4",
+        "kysn"
+      ],
+      "output": "ktrm"
+    },
+    {
+      "input": [
+        "ckng",
+        "modt",
+        "kysn"
+      ],
+      "output": "rde4"
+    },
+    {
+      "input": [
+        "kygh",
+        "gmfr",
+        "kysn"
+      ],
+      "output": "ches"
+    },
+    {
+      "input": [
+        "rde0",
+        "ssil",
+        "kysn"
+      ],
+      "output": "engs"
+    },
+    {
+      "input": [
+        "ches",
+        "engs",
+        "kysn"
+      ],
+      "output": "wtlg"
+    },
+    {
+      "input": [
+        "lhst",
+        "ward",
+        "kysn"
+      ],
+      "output": "gopr"
+    },
+    {
+      "input": [
+        "I00R",
+        "I00Q",
+        "kysn"
+      ],
+      "output": "k3m1"
+    },
+    {
+      "input": [
+        "k3m1",
+        "I00Q",
+        "kysn"
+      ],
+      "output": "k3m2"
+    },
+    {
+      "input": [
+        "gcel",
+        "evtl",
+        "kysn"
+      ],
+      "output": "brac"
+    },
+    {
+      "input": [
+        "k3m2",
+        "I00Q",
+        "kysn"
+      ],
+      "output": "k3m3"
+    },
+    {
+      "input": [
+        "bspd",
+        "I011",
+        "kysn"
+      ],
+      "output": "jpnt"
+    },
+    {
+      "input": [
+        "brac",
+        "jpnt",
+        "kysn"
+      ],
+      "output": "I014"
+    },
+    {
+      "input": [
+        "rde1",
+        "rlif",
+        "kysn"
+      ],
+      "output": "mort"
+    },
+    {
+      "input": [
+        "I00N",
+        "rde2",
+        "kysn"
+      ],
+      "output": "desc"
+    },
+    {
+      "input": [
+        "desc",
+        "mort",
+        "kysn"
+      ],
+      "output": "thle"
+    },
+    {
+      "input": [
+        "azhr",
+        "sehr",
+        "kysn"
+      ],
+      "output": "glsk"
+    }
+  ],
+  "start": {
+    "manualGold": 1000,
+    "randomGold": 5000,
+    "starter": [
+      "stwp",
+      "ankh",
+      "pghe"
+    ],
+    "tomesByInitialDifficulty": {
+      "1": 3,
+      "2": 2,
+      "3": 2,
+      "4": 1,
+      "5": 1
+    },
+    "tome": "tpow",
+    "mirror": {
+      "tpow": 10,
+      "I00C": 100
+    }
+  },
+  "income": {
+    "perSecond": 2,
+    "per300sFactor": 5000,
+    "killBonuses": {
+      "100": 1000,
+      "500": 5000,
+      "1000": 25000,
+      "2000": 50000
+    },
+    "eventSurvivor": 50000
+  },
+  "revive": {
+    "cost": 10000,
+    "seconds": 120,
+    "eventCost": 5000,
+    "item": "ankh"
+  },
+  "bulk": {
+    "id": "I00C",
+    "max": 20
+  },
+  "lottery": [
+    {
+      "to": 2,
+      "gold": 500000
+    },
+    {
+      "to": 5,
+      "gold": 400000
+    },
+    {
+      "to": 12,
+      "gold": 300000
+    },
+    {
+      "to": 19,
+      "gold": 100000
+    },
+    {
+      "to": 29,
+      "gold": 0
+    },
+    {
+      "to": 34,
+      "gold": -50000
+    },
+    {
+      "to": 39,
+      "gold": -100000
+    },
+    {
+      "to": 40,
+      "gold": 1000000
+    }
+  ],
+  "drops": [
+    {
+      "slot": 3,
+      "unit": "E000",
+      "item": "I008"
+    },
+    {
+      "slot": 55,
+      "unit": "E001",
+      "item": "I009"
+    },
+    {
+      "slot": 8,
+      "unit": "H001",
+      "item": "I000"
+    },
+    {
+      "slot": 7,
+      "unit": "H001",
+      "item": "I003"
+    },
+    {
+      "slot": 54,
+      "unit": "H003",
+      "item": "I00C"
+    }
+  ],
+  "cycle": {
+    "period": 300,
+    "repeat": {
+      "x": 3728,
+      "y": -12976,
+      "items": [
+        "gold",
+        "rdis"
+      ]
+    },
+    "sequence": {
+      "x": -1120,
+      "y": -9824,
+      "delay": 1,
+      "items": [
+        "rhe2",
+        "rman",
+        "rspd",
+        "I00A",
+        "rspl"
+      ]
+    }
+  },
+  "home": {
+    "x": -304,
+    "y": -9024
+  }
+}
