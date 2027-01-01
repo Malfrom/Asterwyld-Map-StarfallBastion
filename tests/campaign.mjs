@@ -1,8 +1,9 @@
-// Run from the map project with node tests/campaign.mjs [path/to/Realtime].
+// Run from the map project with node tests/campaign.mjs [path/to/Realtime] [--all].
 import assert from 'node:assert/strict'
 import {readFileSync as read} from 'node:fs'
 import {pathToFileURL} from 'node:url'
-const web=pathToFileURL((process.argv[2]||'../Asterwyld-Battle/Realtime')+'/web/')
+const engine=process.argv.slice(2).find(arg=>arg!=='--all')||'../Asterwyld-Battle/Realtime'
+const web=pathToFileURL(engine+'/web/')
 const {createCampaign}=await import(new URL('campaign.mjs',web))
 const {pack,unpack}=await import(new URL('siege-wire.mjs',web))
 const [map,roster,goods]=['campaign','roster','goods'].map(v=>
@@ -15,11 +16,22 @@ function replay(kinds){
   const players=kinds.map((kind,i)=>({kind,name:kind,id:'p'+i}))
   const c=createCampaign(map,roster,goods,players,'normal')
   const s=c.state
+  // This route plans attacks on distant units from the first frame.
+  if(s.vision)assert(c.command(players[0].id,{type:'fog',enabled:false}))
   const d=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y)
   const nearest=(a,targets)=>targets.slice().sort((x,y)=>d(a,x)-d(a,y))[0]
   const actions={}
+  const required=new Set(['focus','go','learn','auto','buy'])
+  // Both solo and eight-player runs must cover healing, books and the market.
+  // Other teams may destroy the towers before anyone can afford the trip.
+  if(players.length===1||players.length===8)for(const key of ['use','books','portal'])required.add(key)
   function think(h,i){
    const send=(type,opt={})=>{
+    if(type==='books'||type==='use')required.add(type)
+    if(type==='portal'){
+     const [x,y]=map.portals[opt.id].from
+     if(d(h,{x,y})<=390&&!h.room)required.add(type)
+    }
     const ok=c.command(h.id,{type,...opt})
     if(ok)actions[type]=(actions[type]||0)+1
     return ok
@@ -44,7 +56,7 @@ function replay(kinds){
    if(h.hp<h.maxHp*.55&&dose>=0)send('use',{slot:dose})
    if(dose<0&&h.gold>=200)buy('pghe')
    for(const [slot,a] of h.skills.entries())if(h.points&&!a.fixed&&a.required<=h.level&&a.rank<a.max)send('learn',{slot})
-   const enemies=s.enemies.filter(e=>e.hp>0&&!e.aura&&e.room===(h.room||0))
+   const enemies=s.enemies.filter(e=>e.hp>0&&!e.aura&&e.room===(h.room||0)&&(!e.regional||d(h,e)<850))
    const close=nearest(h,enemies)
    if(s.event){
     if(!h.saved)return
@@ -53,14 +65,16 @@ function replay(kinds){
     return
    }
    if(s.stage==='scene')return
-   if(s.stage==='crossing'&&close){
-    if(close.id!==h.focus)send('focus',{id:close.id})
+   // Intercept attackers at the core before fighting the defender at the gate.
+   const mobile=nearest(s.core,enemies.filter(e=>!e.regional))
+   if(s.stage==='crossing'&&mobile){
+    if(mobile.id!==h.focus)send('focus',{id:mobile.id})
     return
    }
    // Clear the siege formation before leaving the core for the next objective.
-   if(s.stage==='entry'&&enemies.length>0){
+   if(s.stage==='entry'&&mobile){
     if(d(h,s.core)>230&&!h.path.length)send('go',{x:s.core.x,y:s.core.y})
-    if(close&&d(h,close)>1600&&s.time%10<.5)send('focus',{id:close.id})
+    if(d(h,mobile)>1600&&s.time%10<.5)send('focus',{id:mobile.id})
     return
    }
    if(map.route[s.stage]){
@@ -117,13 +131,15 @@ function replay(kinds){
   assert(s.core.hp>0)
   for(const key of ['defense','crossing','towers','siege','firstBoss','guardian1','guardian2',
     'guardian3','guardian4','northTrial','hall','duel','final','results'])assert(stages.has(key),key)
-  for(const key of ['focus','go','learn','auto','buy','use','books','portal'])assert(actions[key]>0,key)
+  for(const key of required)assert(actions[key]>0,players.length+' players: '+key)
   console.log('OK · normal · '+players.length+' player(s) · '+Math.round(s.time)+' s · '+
     Math.round(s.core.hp)+' core HP · peak sample '+peak+' B')
 }
 
 const random=Math.random
 try{
-  replay(['Nklj'])
-  replay(['Nklj','Emoo','Ulic','Hpal','Obla','Oshd','Hblm','Harf'])
+  // The lead needs to cross a lane and still intercept the next breach.
+  // Udre has 522 base speed, a line attack and a summon that hits groups.
+  const team=['Udre','Emoo','Ulic','Hpal','Obla','Oshd','Hblm','Harf']
+  for(const n of (process.argv.includes('--all')?[1,2,3,4,5,6,7,8]:[1,8]))replay(team.slice(0,n))
 }finally{Math.random=random}

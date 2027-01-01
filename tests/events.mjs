@@ -65,7 +65,11 @@ for(const event of ['startSurvive','startTrial']){
  advance(event==='startTrial'?9.05:10);frame()
  assert.equal(new Set(s.heroes.map(h=>h.room)).size,event==='startTrial'?8:1)
  if(event==='startTrial'){
-  for(const h of s.heroes)assert.equal(s.enemies.filter(e=>e.train&&e.room===h.room).length+h.kills,10)
+  for(const h of s.heroes){
+   assert.equal(h.kills,0)
+   assert.equal(h.goodsKills,0)
+   assert.equal(s.enemies.filter(e=>e.train&&e.room===h.room).length+h.lumber/map.training.reward,10)
+  }
  }
  else {advance(61);assert(s.enemies.find(e=>e.patrol)?.power>1)}
  advance(195);assert.equal(s.event,null);assert(s.heroes.every(h=>!h.room));frame()
