@@ -23,7 +23,7 @@ function replay(kinds){
   const actions={}
   const required=new Set(['focus','go','learn','auto','buy'])
   // Exercise the host's lane controls as well as full-width defense.
-  const narrow=[2,3,4,6].includes(players.length)
+  const narrow=[2,3,4,6,7].includes(players.length)
   if(narrow)required.add('closeLane')
   // Both solo and eight-player runs must cover healing, books and the market.
   // Other teams may destroy the towers before anyone can afford the trip.
@@ -43,8 +43,17 @@ function replay(kinds){
    if(!h.hp||h.benched)return
    if(!h.auto)send('auto')
    if(!i)buy('pghe')
+   // Have a reserve scout the market while the first wave is still distant.
+   if(players.length===8&&h.index===7&&s.time<30&&!actions.portal){
+    if(!send('portal',{id:1})){
+     if(!h.path.length)send('go',{x:-1152,y:-9472})
+     return
+    }
+    assert(send('portal',{id:0}))
+   }
    // Save for splash damage and take the southern portal to the market.
-   if(!h.bag.some(a=>a?.id==='skrt')&&s.stage==='towers'&&h.maxHp>17000){
+   // In the trio buy extra attribute books before leaving the core.
+   if(!h.bag.some(a=>a?.id==='skrt')&&s.stage==='towers'&&h.maxHp>(players.length===3?37000:17000)){
     if(h.gold>=75000){
      if(h.y<-12300){
       if(h.bag.every(Boolean))send('drop',{slot:5})
