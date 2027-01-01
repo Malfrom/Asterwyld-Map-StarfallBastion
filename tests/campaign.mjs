@@ -139,7 +139,7 @@ function replay(kinds){
 const random=Math.random
 try{
   // The lead needs to cross a lane and still intercept the next breach.
-  // Udre has 522 base speed, a line attack and a summon that hits groups.
+  // Udre has 522 base speed before the map movement cap, a line attack and a summon that hits groups.
   const team=['Udre','Emoo','Ulic','Hpal','Obla','Oshd','Hblm','Harf']
   for(const n of (process.argv.includes('--all')?[1,2,3,4,5,6,7,8]:[1,8]))replay(team.slice(0,n))
 }finally{Math.random=random}
